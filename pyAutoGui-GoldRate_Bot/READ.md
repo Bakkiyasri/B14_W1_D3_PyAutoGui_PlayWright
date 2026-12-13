@@ -23,6 +23,8 @@ Automates opening live gold rate data in Google Chrome, parsing the current pric
 
 - **`record_in_excel_and_capture(timestamp_str, gold_price, comment)`**: Deletes any pre-existing `daily_report_YYYY-MM-DD.xlsx` in `OUTPUT_DIR`, opens Excel (`excel /e`), writes headers and row data, auto-fits columns, saves via `F12`, and writes `daily_report_YYYY-MM-DD.png`.
 
+- **`close_excel_chrome()`**: to close the excel and chrome browser befor and after execution
+
 ## How `pyautogui` Is Used
 
 - **Keyboard shortcuts (`pyautogui.hotkey`)**: Triggers `win + r` (Run dialog), `ctrl + a` (select all), `ctrl + c` (copy), `ctrl + v` (paste), and `ctrl + home` (move to cell `A1`).
