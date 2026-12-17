@@ -1,4 +1,4 @@
-# 🏏 Cricbuzz Live Score to Excel (Playwright)
+#  🏏 Cricbuzz Live Score to Excel (Playwright)
 
 A Python GUI automation script using Playwright that fetches live cricket scores from Cricbuzz and prints them in terminal with related information.
 
@@ -9,6 +9,7 @@ A Python GUI automation script using Playwright that fetches live cricket scores
 • Records the exact capture date and timestamp.
 
 • Saves the Prints the match details and scores in terminal.
+
 ---
 
 # 🪙 Daily Gold Rate Tracker to Excel (PyAutoGUI)
