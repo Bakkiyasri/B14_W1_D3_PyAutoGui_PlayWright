@@ -6,26 +6,31 @@ with sync_playwright() as sp:
     print("LIVE EXECUTION STATUS:")
     print("=============")
     print("Opening Cricbuzz website...")
-    browser = sp.chromium.launch(headless=True, channel="chromium", args=["--disable-blink-features=AutomationControlled"])
+    browser = sp.chromium.launch(
+        headless=True,
+        channel="chromium",
+        args=["--disable-blink-features=AutomationControlled"],
+    )
     # Use no_viewport=True so the page fills the maximized window
-    context = browser.new_context(no_viewport=None, 
-        user_agent=("Chrome/131.0.0.0 Safari/537.36"
-                    ))
+    context = browser.new_context(
+        no_viewport=None, user_agent=("Chrome/131.0.0.0 Safari/537.36")
+    )
     page = context.new_page()
 
     # Launch the url and take screenshot
     page.goto("http://www.cricbuzz.com/", wait_until="domcontentloaded")
     page.screenshot(path="01_Home Page.png")
     print("Home Page SS captured")
-    
-    
-   # Click Live score and take screenshot
+
+    # Click Live score and take screenshot
     page.locator('//a[@title="Live Cricket Score"]').click()
     page.screenshot(path="02_Live Score Page.png")
     print("Live Score Page SS captured")
 
     # Get the first details of the live match and buffer the scores
-    seriesName = page.locator('//div[@class="flex flex-col gap-2"]/div[1]/a').inner_text();
+    seriesName = page.locator(
+        '//div[@class="flex flex-col gap-2"]/div[1]/a'
+    ).inner_text()
     page.screenshot(path="03_Match Details.png")
     print("Match Details SS captured")
     page.locator('//div[@class="flex flex-col gap-2"]/div[1]/a').click()
@@ -34,13 +39,14 @@ with sync_playwright() as sp:
     print("Score SS is captured")
 
     match_date = page.locator('//div[@class="mt-2"]/a').first.inner_text()
-    
 
     # Fetch details from 1rst record
     matchDetailsList = []
     record1 = page.locator('//div[@class="flex flex-col gap-px"]').first.inner_text()
     for line in record1.split("\n"):
-        line = line.rstrip("\r").strip()    # removes trailing \r and \n characters so strings do not end with a hidden \r.
+        line = line.rstrip(
+            "\r"
+        ).strip()  # removes trailing \r and \n characters so strings do not end with a hidden \r.
         if not line or line.startswith("Traceback"):
             continue
         matchDetailsList.append(line)
